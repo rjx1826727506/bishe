@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.checkin.BizCheckinMapper">
+
+    <resultMap type="com.ruoyi.system.domain.checkin.BizCheckin" id="BizCheckinResult">
+        <id     property="checkinId"     column="checkin_id"     />
+        <result property="taskId"         column="task_id"         />
+        <result property="userId"         column="user_id"         />
+        <result property="taskName"       column="task_name"       />
+        <result property="checkinType"     column="checkin_type"    />
+        <result property="photoUrl"       column="photo_url"       />
+        <result property="latitude"       column="latitude"        />
+        <result property="longitude"      column="longitude"       />
+        <result property="address"        column="address"        />
+        <result property="remark"         column="remark"          />
+        <result property="checkinTime"    column="checkin_time"    />
+        <result property="createBy"       column="create_by"       />
+        <result property="createTime"     column="create_time"     />
+        <result property="updateBy"        column="update_by"       />
+        <result property="updateTime"     column="update_time"     />
+    </resultMap>
+
+    <sql id="selectCheckinVo">
+        select checkin_id, task_id, user_id, task_name, checkin_type, photo_url, latitude, longitude, address, remark, checkin_time, create_by, create_time, update_by, update_time
+        from biz_checkin
+    </sql>
+
+    <select id="selectBizCheckinList" parameterType="com.ruoyi.system.domain.checkin.BizCheckin" resultMap="BizCheckinResult">
+        <include refid="selectCheckinVo"/>
+        <where>
+            <if test="taskId != null">
+                AND task_id = #{taskId}
+            </if>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="checkinType != null">
+                AND checkin_type = #{checkinType}
+            </if>
+        </where>
+        order by checkin_time desc
+    </select>
+
+    <select id="selectBizCheckinById" parameterType="Long" resultMap="BizCheckinResult">
+        <include refid="selectCheckinVo"/>
+        where checkin_id = #{checkinId}
+    </select>
+
+    <select id="selectBizCheckinByTaskId" parameterType="Long" resultMap="BizCheckinResult">
+        <include refid="selectCheckinVo"/>
+        where task_id = #{taskId}
+        order by checkin_time desc
+        limit 1
+    </select>
+
+    <select id="selectBizCheckinByUserId" parameterType="Long" resultMap="BizCheckinResult">
+        <include refid="selectCheckinVo"/>
+        where user_id = #{userId}
+        order by checkin_time desc
+    </select>
+
+    <insert id="insertBizCheckin" parameterType="com.ruoyi.system.domain.checkin.BizCheckin" useGeneratedKeys="true" keyProperty="checkinId">
+        insert into biz_checkin
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">task_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="taskName != null and taskName != ''">task_name,</if>
+            <if test="checkinType != null">checkin_type,</if>
+            <if test="photoUrl != null and photoUrl != ''">photo_url,</if>
+            <if test="latitude != null and latitude != ''">latitude,</if>
+            <if test="longitude != null and longitude != ''">longitude,</if>
+            <if test="address != null and address != ''">address,</if>
+            <if test="remark != null">remark,</if>
+            <if test="checkinTime != null">checkin_time,</if>
+            <if test="createBy != null and createBy != ''">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="taskId != null">#{taskId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="taskName != null and taskName != ''">#{taskName},</if>
+            <if test="checkinType != null">#{checkinType},</if>
+            <if test="photoUrl != null and photoUrl != ''">#{photoUrl},</if>
+            <if test="latitude != null and latitude != ''">#{latitude},</if>
+            <if test="longitude != null and longitude != ''">#{longitude},</if>
+            <if test="address != null and address != ''">#{address},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="checkinTime != null">#{checkinTime},</if>
+            <if test="createBy != null and createBy != ''">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateBizCheckin" parameterType="com.ruoyi.system.domain.checkin.BizCheckin">
+        update biz_checkin
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="taskId != null">task_id = #{taskId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="checkinType != null">checkin_type = #{checkinType},</if>
+            <if test="photoUrl != null">photo_url = #{photoUrl},</if>
+            <if test="latitude != null">latitude = #{latitude},</if>
+            <if test="longitude != null">longitude = #{longitude},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="checkinTime != null">checkin_time = #{checkinTime},</if>
+            <if test="updateBy != null and updateBy != ''">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where checkin_id = #{checkinId}
+    </update>
+
+    <delete id="deleteBizCheckinById" parameterType="Long">
+        delete from biz_checkin where checkin_id = #{checkinId}
+    </delete>
+
+    <delete id="deleteBizCheckinByIds" parameterType="Long">
+        delete from biz_checkin where checkin_id in
+        <foreach item="checkinId" collection="array" open="(" separator="," close=")">
+            #{checkinId}
+        </foreach>
+    </delete>
+
+</mapper>

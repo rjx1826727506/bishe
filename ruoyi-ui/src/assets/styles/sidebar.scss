@@ -1,0 +1,153 @@
+// 简洁化侧边栏样式
+#app {
+  .main-container {
+    height: 100%;
+    transition: margin-left 0.2s;
+    margin-left: 64px;  // 折叠状态宽度
+    position: relative;
+  }
+
+  .sidebar-container {
+    width: 64px !important;
+    background: #ffffff !important;
+    border-right: 1px solid #f0f0f0;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1001;
+    overflow: hidden;
+    transition: width 0.2s;
+
+    // 滚动条
+    .el-scrollbar {
+      height: 100%;
+    }
+
+    .el-menu {
+      border: none;
+      background: transparent !important;
+    }
+
+    .el-menu-item, .el-submenu__title {
+      height: 50px;
+      line-height: 50px;
+      padding: 0 16px !important;
+      text-align: center;
+      color: #666;
+
+      &:hover {
+        background: #f5f5f5 !important;
+      }
+
+      &.is-active {
+        color: #667eea !important;
+        background: #f0f0ff !important;
+        border-radius: 8px;
+        margin: 4px 8px;
+        width: calc(100% - 16px);
+      }
+    }
+
+    .el-submenu__title {
+      &:hover {
+        background: #f5f5f5 !important;
+      }
+    }
+
+    .el-menu--collapse .el-submenu {
+      &>.el-submenu__title {
+        padding: 0 !important;
+        &>span {
+          display: none;
+        }
+        .el-submenu__icon-arrow {
+          display: none;
+        }
+      }
+    }
+  }
+
+  // 展开状态
+  .sidebar-container:not(.is-collapse) {
+    width: 200px !important;
+
+    .el-menu-item, .el-submenu__title {
+      text-align: left;
+      padding: 0 20px !important;
+    }
+
+    .el-menu-item.is-active {
+      width: calc(100% - 16px);
+    }
+  }
+
+  .hideSidebar {
+    .sidebar-container {
+      width: 64px !important;
+    }
+    .main-container {
+      margin-left: 64px;
+    }
+  }
+
+  // 移动端
+  .mobile {
+    .main-container {
+      margin-left: 0px;
+    }
+    .sidebar-container {
+      transition: transform 0.2s;
+      width: 200px !important;
+    }
+    &.hideSidebar {
+      .sidebar-container {
+        pointer-events: none;
+        transform: translate3d(-200px, 0, 0);
+      }
+    }
+  }
+
+  .withoutAnimation {
+    .main-container,
+    .sidebar-container {
+      transition: none;
+    }
+  }
+}
+
+// 折叠菜单弹出
+.el-menu--vertical {
+  &>.el-menu {
+    .svg-icon {
+      margin-right: 12px;
+    }
+  }
+
+  .nest-menu .el-submenu>.el-submenu__title,
+  .el-menu-item {
+    &:hover {
+      background-color: #f5f5f5 !important;
+    }
+  }
+
+  >.el-menu--popup {
+    max-height: 100vh;
+    overflow-y: auto;
+    background: #fff !important;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+
+    .el-menu-item {
+      color: #666;
+      &:hover {
+        background: #f5f5f5 !important;
+      }
+      &.is-active {
+        color: #667eea !important;
+        background: #f0f0ff !important;
+      }
+    }
+  }
+}
